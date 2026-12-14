@@ -3,13 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KINETIC // 03 — Scroll-Driven Colorway Showcase</title>
-  <meta name="description" content="Explore KINETIC // 03, a sculpted performance sneaker engineered with breathable mono-knit and nitrogen-infused cushioning. Scroll to morph through all four studio colorways." />
+  <title>KINETIC // 03 — 3D Studio Edition</title>
+  <meta name="description" content="KINETIC // 03 — Interactive 3D rotating colorway showcase." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1916'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C9643B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Fixed Top Header -->
+  <!-- Dynamic Studio Atmosphere Layers -->
+  <div class="ambient-aurora" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-a"></div>
+    <div class="aurora-orb aurora-orb-b"></div>
+    <div class="aurora-orb aurora-orb-c"></div>
+  </div>
+  <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+  <div class="studio-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Top HUD -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="#top" class="brand" id="brand-link" aria-label="Kinetic 03 Home">
@@ -24,333 +36,176 @@
         <span class="status-name" id="status-name">Chalk &amp; Bone</span>
       </div>
 
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="#showcase" class="nav-link">Colorways</a>
-        <a href="#engineering" class="nav-link">Engineering</a>
-        <a href="#reserve" class="nav-link">Reserve</a>
-        <button type="button" class="bag-trigger" id="bag-trigger" aria-label="Open shopping bag">
+      <div class="hud-actions">
+        <button type="button" class="hud-pill active" id="spin-toggle" aria-pressed="true" title="Toggle 360° 3D rotation">
+          <span class="spin-icon" aria-hidden="true">⟳</span>
+          <span>360°</span>
+        </button>
+        <button type="button" class="hud-pill" id="fx-toggle" title="Switch colorway transition FX">
+          <span id="fx-label">Wave FX</span>
+        </button>
+        <button type="button" class="bag-trigger" id="bag-trigger" aria-label="Open bag">
           <span>Bag</span>
           <span class="bag-count" id="bag-count">0</span>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Intro Banner + Scroll-Color Showcase -->
-    <section class="showcase-section" id="showcase" aria-label="Scroll to change shoe color">
-      <div class="showcase-grid">
-        <!-- Sticky Shoe Stage -->
-        <div class="shoe-stage-col">
-          <div class="shoe-stage" id="shoe-stage">
-            <div class="stage-topbar">
-              <div class="stage-meta">
-                <span class="meta-label">EDITION</span>
-                <span class="meta-value">NB3 STUDIO SERIES</span>
-              </div>
-              <div class="morph-toggle" role="group" aria-label="Transition style">
-                <button type="button" class="morph-btn active" id="mode-dissolve" data-mode="dissolve">Dissolve</button>
-                <button type="button" class="morph-btn" id="mode-sweep" data-mode="sweep">Sweep</button>
-              </div>
+    <!-- Full-Screen 3D Showcase Runway -->
+    <section class="showcase-runway" id="showcase" aria-label="Interactive 3D Sneaker Showcase">
+      <!-- Pinned 100vh 3D Viewport -->
+      <div class="stage-pin" id="stage-pin">
+        <!-- Giant Kinetic Outline Watermark Behind 3D Shoe -->
+        <div class="kinetic-backdrop" aria-hidden="true">
+          <div class="kinetic-num" id="kinetic-num">01</div>
+          <div class="kinetic-word" id="kinetic-word">CHALK</div>
+        </div>
+
+        <!-- Real-time 3D WebGL Canvas -->
+        <div class="canvas-stage" id="canvas-stage">
+          <canvas id="kinetic-canvas"></canvas>
+
+          <!-- Graceful CSS 3D Fallback if WebGL unavailable -->
+          <div class="shoe-fallback" id="shoe-fallback" hidden>
+            <div class="fallback-stack" id="fallback-stack">
+              <img src="assets/shoe-chalk.webp" alt="Chalk & Bone" class="fallback-layer" id="fb-0" />
+              <img src="assets/shoe-obsidian.webp" alt="Obsidian & Ember" class="fallback-layer" id="fb-1" />
+              <img src="assets/shoe-sage.webp" alt="Sage & Slate" class="fallback-layer" id="fb-2" />
+              <img src="assets/shoe-cobalt.webp" alt="Cobalt & Silver" class="fallback-layer" id="fb-3" />
             </div>
+          </div>
 
-            <!-- Interactive 3D Parallax + Pixel-Aligned Shoe Layers -->
-            <div class="shoe-viewport" id="shoe-viewport">
-              <div class="shoe-stack" id="shoe-stack">
-                <img src="assets/shoe-chalk.jpg" alt="KINETIC 03 sneaker in Chalk and Bone" class="shoe-layer" id="layer-0" decoding="async" />
-                <img src="assets/shoe-obsidian.jpg" alt="KINETIC 03 sneaker in Obsidian and Ember" class="shoe-layer" id="layer-1" decoding="async" />
-                <img src="assets/shoe-sage.jpg" alt="KINETIC 03 sneaker in Sage and Slate" class="shoe-layer" id="layer-2" decoding="async" />
-                <img src="assets/shoe-cobalt.jpg" alt="KINETIC 03 sneaker in Cobalt and Silver" class="shoe-layer" id="layer-3" decoding="async" />
+          <!-- 3D-Projected Interactive Surface Hotspots -->
+          <div class="hotspot-layer" id="hotspot-layer">
+            <button type="button" class="hotspot" id="hotspot-heel" data-key="heel" aria-label="Heel tab">
+              <span class="hotspot-pulse"></span>
+              <span class="hotspot-core">1</span>
+            </button>
+            <button type="button" class="hotspot" id="hotspot-upper" data-key="upper" aria-label="Upper weave">
+              <span class="hotspot-pulse"></span>
+              <span class="hotspot-core">2</span>
+            </button>
+            <button type="button" class="hotspot" id="hotspot-sole" data-key="sole" aria-label="Midsole core">
+              <span class="hotspot-pulse"></span>
+              <span class="hotspot-core">3</span>
+            </button>
+          </div>
 
-                <!-- Interactive Engineering Hotspots -->
-                <button type="button" class="hotspot" id="hotspot-heel" style="left: 19%; top: 39%;" aria-label="Inspect heel pull tab">
-                  <span class="hotspot-ring"></span>
-                  <span class="hotspot-index">1</span>
-                </button>
-                <button type="button" class="hotspot" id="hotspot-upper" style="left: 53%; top: 43%;" aria-label="Inspect engineered knit upper">
-                  <span class="hotspot-ring"></span>
-                  <span class="hotspot-index">2</span>
-                </button>
-                <button type="button" class="hotspot" id="hotspot-sole" style="left: 44%; top: 65%;" aria-label="Inspect nitrogen midsole">
-                  <span class="hotspot-ring"></span>
-                  <span class="hotspot-index">3</span>
-                </button>
-              </div>
-
-              <!-- Dynamic Hotspot Detail Popover -->
-              <div class="hotspot-card" id="hotspot-card" aria-live="polite" hidden>
-                <div class="hotspot-card-head">
-                  <span class="hotspot-card-tag" id="hotspot-tag">01 // HEEL TAB</span>
-                  <button type="button" class="hotspot-close" id="hotspot-close" aria-label="Close detail">&times;</button>
-                </div>
-                <p class="hotspot-card-title" id="hotspot-title">Accent Pull Loop</p>
-                <p class="hotspot-card-desc" id="hotspot-desc">High-tenacity woven webbing tab dyed to anchor each colorway.</p>
-              </div>
-            </div>
-
-            <!-- Stage Bottom Telemetry -->
-            <div class="stage-footer">
-              <div class="scroll-cue" id="scroll-cue">
-                <span class="scroll-cue-line"></span>
-                <span>Scroll to shift colorway</span>
-              </div>
-              <div class="active-palette-chips" id="active-palette-chips" aria-label="Current material hex values">
-                <!-- Populated dynamically by JS -->
-              </div>
-            </div>
+          <!-- Ultra-Compact Glassmorphic Hotspot Tag -->
+          <div class="hotspot-card" id="hotspot-card" aria-live="polite" hidden>
+            <span class="hotspot-card-tag" id="hotspot-tag">01</span>
+            <span class="hotspot-card-title" id="hotspot-title">Terracotta Tab</span>
+            <button type="button" class="hotspot-close" id="hotspot-close" aria-label="Close">&times;</button>
           </div>
         </div>
 
-        <!-- Scrolling Colorway Chapters -->
-        <div class="chapters-col" id="chapters-col">
-          <!-- Chapter 01: Chalk & Bone -->
-          <article class="color-chapter is-active" id="chapter-0" data-index="0">
-            <div class="chapter-inner">
-              <p class="chapter-kicker">01 — STUDIO MONOLITH</p>
-              <h1 class="chapter-title">Chalk &amp; Bone</h1>
-              <p class="chapter-subtitle">Warm alabaster knit meets brushed sand suede and a raw terracotta heel strike.</p>
-              <p class="chapter-copy">
-                Built around an unbleached palette that foregrounds texture over ornament. Open-cell forefoot knitting ventilates heat while tonal suede quarters lock down the midfoot.
-              </p>
-
-              <dl class="material-grid">
-                <div class="material-item">
-                  <dt>Upper</dt>
-                  <dd><span class="swatch-inline" style="background:#EAE6DD"></span>Chalk Mono-Knit</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Overlays</dt>
-                  <dd><span class="swatch-inline" style="background:#C8BCA8"></span>Warm Sand Suede</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Midsole</dt>
-                  <dd><span class="swatch-inline" style="background:#E6E1D5"></span>Ivory Nitrogen EVA</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Accent</dt>
-                  <dd><span class="swatch-inline" style="background:#C9643B"></span>Terracotta Tab</dd>
-                </div>
-              </dl>
-
-              <div class="chapter-actions">
-                <button type="button" class="btn-primary quick-add" data-colorway="0">Select Chalk &amp; Bone — $220</button>
-                <a href="#chapter-1" class="btn-ghost next-chapter-link">Next: Obsidian &darr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Chapter 02: Obsidian & Ember -->
-          <article class="color-chapter" id="chapter-1" data-index="1">
-            <div class="chapter-inner">
-              <p class="chapter-kicker">02 — NIGHT CADENCE</p>
-              <h2 class="chapter-title">Obsidian &amp; Ember</h2>
-              <p class="chapter-subtitle">Matte carbon knit and stealth charcoal nubuck ignited by a single burnt-ember pull tab.</p>
-              <p class="chapter-copy">
-                Engineered for low-light urban miles. Every tonal layer absorbs glare while the high-density graphite midsole conceals an internal carbon torsion plate.
-              </p>
-
-              <dl class="material-grid">
-                <div class="material-item">
-                  <dt>Upper</dt>
-                  <dd><span class="swatch-inline" style="background:#3A3B3E"></span>Carbon Knit</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Overlays</dt>
-                  <dd><span class="swatch-inline" style="background:#202124"></span>Obsidian Nubuck</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Midsole</dt>
-                  <dd><span class="swatch-inline" style="background:#2D2E32"></span>Graphite Nitrogen EVA</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Accent</dt>
-                  <dd><span class="swatch-inline" style="background:#D95829"></span>Burnt Ember Tab</dd>
-                </div>
-              </dl>
-
-              <div class="chapter-actions">
-                <button type="button" class="btn-primary quick-add" data-colorway="1">Select Obsidian &amp; Ember — $220</button>
-                <a href="#chapter-2" class="btn-ghost next-chapter-link">Next: Sage &darr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Chapter 03: Sage & Slate -->
-          <article class="color-chapter" id="chapter-2" data-index="2">
-            <div class="chapter-inner">
-              <p class="chapter-kicker">03 — MINERAL TERRAIN</p>
-              <h2 class="chapter-title">Sage &amp; Slate</h2>
-              <p class="chapter-subtitle">Cool mineral sage mesh paired with olive-slate suede and a limestone cushioned chassis.</p>
-              <p class="chapter-copy">
-                Drawn from wet lichen and river stone. Hydrophobic treatment on the suede panels sheds light drizzle without sacrificing supple breathability.
-              </p>
-
-              <dl class="material-grid">
-                <div class="material-item">
-                  <dt>Upper</dt>
-                  <dd><span class="swatch-inline" style="background:#B5C2B4"></span>Mineral Sage Knit</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Overlays</dt>
-                  <dd><span class="swatch-inline" style="background:#8F8F78"></span>Olive-Slate Suede</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Midsole</dt>
-                  <dd><span class="swatch-inline" style="background:#E3DFD6"></span>Limestone EVA</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Accent</dt>
-                  <dd><span class="swatch-inline" style="background:#4E633D"></span>Alpine Moss Tab</dd>
-                </div>
-              </dl>
-
-              <div class="chapter-actions">
-                <button type="button" class="btn-primary quick-add" data-colorway="2">Select Sage &amp; Slate — $220</button>
-                <a href="#chapter-3" class="btn-ghost next-chapter-link">Next: Cobalt &darr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Chapter 04: Cobalt & Silver -->
-          <article class="color-chapter" id="chapter-3" data-index="3">
-            <div class="chapter-inner">
-              <p class="chapter-kicker">04 — GLACIAL VELOCITY</p>
-              <h2 class="chapter-title">Cobalt &amp; Silver</h2>
-              <p class="chapter-subtitle">Crisp metallic-silver knit framed by royal cobalt suede and an ice-white sculpted sole.</p>
-              <p class="chapter-copy">
-                High-contrast track heritage distilled into an architectural runner. Deep cobalt overlays anchor the lacing cage across rapid directional shifts.
-              </p>
-
-              <dl class="material-grid">
-                <div class="material-item">
-                  <dt>Upper</dt>
-                  <dd><span class="swatch-inline" style="background:#CFD4DC"></span>Glacial Silver Knit</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Overlays</dt>
-                  <dd><span class="swatch-inline" style="background:#2A437E"></span>Royal Cobalt Suede</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Midsole</dt>
-                  <dd><span class="swatch-inline" style="background:#E6EAF0"></span>Ice White EVA</dd>
-                </div>
-                <div class="material-item">
-                  <dt>Accent</dt>
-                  <dd><span class="swatch-inline" style="background:#1D52B8"></span>Electric Blue Tab</dd>
-                </div>
-              </dl>
-
-              <div class="chapter-actions">
-                <button type="button" class="btn-primary quick-add" data-colorway="3">Select Cobalt &amp; Silver — $220</button>
-                <a href="#engineering" class="btn-ghost next-chapter-link">Explore Specs &darr;</a>
-              </div>
-            </div>
-          </article>
+        <!-- Minimal Floating Colorway Title Overlay (Bottom-Left) -->
+        <div class="stage-caption" id="stage-caption">
+          <p class="caption-kicker" id="caption-kicker">01 // MONOLITH</p>
+          <h1 class="caption-title" id="caption-title">Chalk &amp; Bone</h1>
+          <div class="caption-swatches" id="caption-swatches"></div>
         </div>
+
+        <!-- Minimal Interactive Hint & Angle Telemetry (Bottom-Right) -->
+        <div class="stage-telemetry">
+          <div class="angle-readout" id="angle-readout">000°</div>
+          <div class="drag-hint" id="drag-hint">Drag 360° &middot; Scroll</div>
+        </div>
+
+        <!-- Right Vertical Scroll Progress Dots -->
+        <nav class="chapter-rail" aria-label="Colorway chapters">
+          <button type="button" class="rail-dot active" data-index="0" aria-label="Chalk & Bone"></button>
+          <button type="button" class="rail-dot" data-index="1" aria-label="Obsidian & Ember"></button>
+          <button type="button" class="rail-dot" data-index="2" aria-label="Sage & Slate"></button>
+          <button type="button" class="rail-dot" data-index="3" aria-label="Cobalt & Silver"></button>
+        </nav>
+      </div>
+
+      <!-- Invisible Scroll Triggers (4 Chapters, minimal visual weight) -->
+      <div class="scroll-tracks" id="scroll-tracks" aria-hidden="true">
+        <div class="scroll-chapter is-active" id="chapter-0" data-index="0"></div>
+        <div class="scroll-chapter" id="chapter-1" data-index="1"></div>
+        <div class="scroll-chapter" id="chapter-2" data-index="2"></div>
+        <div class="scroll-chapter" id="chapter-3" data-index="3"></div>
       </div>
     </section>
 
-    <!-- Engineering Specs Section -->
-    <section class="engineering-section" id="engineering">
-      <div class="section-container">
-        <div class="section-head">
-          <p class="section-kicker">ARCHITECTURE</p>
-          <h2 class="section-title">One silhouette. Four calibrated atmospheres.</h2>
-          <p class="section-lead">Every colorway shares the identical 3D-knitted upper geometry, dual-density midsole stack, and decoupled traction outsole.</p>
-        </div>
-
-        <div class="spec-grid">
-          <div class="spec-card">
-            <span class="spec-metric">248<small>g</small></span>
-            <h3 class="spec-heading">Featherweight Chassis</h3>
-            <p class="spec-body">Nitrogen-infused supercritical EVA absorbs impact across concrete while rebounding 78% vertical energy per stride.</p>
-          </div>
-          <div class="spec-card">
-            <span class="spec-metric">360<small>&deg;</small></span>
-            <h3 class="spec-heading">Zoned Mono-Knit</h3>
-            <p class="spec-body">Single-piece engineered knit seamlessly transitions from wide open ventilation pores at the vamp to locked-in heel structure.</p>
-          </div>
-          <div class="spec-card">
-            <span class="spec-metric">6<small>mm</small></span>
-            <h3 class="spec-heading">Rockered Drop</h3>
-            <p class="spec-body">A 34mm heel to 28mm forefoot geometry pairs with an internal carbon torsion fork for effortless toe-off cadence.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Reserve / Order Section -->
+    <!-- Ultra-Minimal Visual Spec Strip + Reserve Card -->
     <section class="reserve-section" id="reserve">
       <div class="section-container">
-        <div class="reserve-layout">
+        <div class="micro-specs">
+          <div class="micro-stat">
+            <span class="micro-val">248<small>g</small></span>
+            <span class="micro-key">MASS</span>
+          </div>
+          <div class="micro-stat">
+            <span class="micro-val">360<small>&deg;</small></span>
+            <span class="micro-key">MONO-KNIT</span>
+          </div>
+          <div class="micro-stat">
+            <span class="micro-val">6<small>mm</small></span>
+            <span class="micro-key">DROP</span>
+          </div>
+          <div class="micro-stat">
+            <span class="micro-val">78<small>%</small></span>
+            <span class="micro-key">REBOUND</span>
+          </div>
+        </div>
+
+        <div class="reserve-card">
           <div class="reserve-visual">
-            <img src="assets/shoe-chalk.jpg" alt="Selected colorway preview" class="reserve-preview-img" id="reserve-preview-img" />
-            <div class="reserve-color-pills" id="reserve-color-pills" role="radiogroup" aria-label="Choose colorway">
-              <!-- Populated by JS -->
-            </div>
+            <div class="reserve-halo" aria-hidden="true"></div>
+            <img src="assets/shoe-chalk.webp" alt="KINETIC 03 preview" class="reserve-preview-img" id="reserve-preview-img" />
+            <div class="reserve-color-pills" id="reserve-color-pills" role="radiogroup" aria-label="Choose colorway"></div>
           </div>
 
           <div class="reserve-details">
-            <p class="section-kicker">FIRST RELEASE</p>
-            <h2 class="reserve-title">KINETIC // 03</h2>
-            <p class="reserve-colorway-label" id="reserve-colorway-label">01 — Chalk &amp; Bone</p>
-            <p class="reserve-price">$220 USD</p>
+            <p class="reserve-kicker">EDITION // 03</p>
+            <h2 class="reserve-title" id="reserve-colorway-label">Chalk &amp; Bone</h2>
+            <p class="reserve-price">$220</p>
 
-            <div class="size-selector">
-              <div class="size-header">
-                <span class="size-label">Select US Size</span>
-                <span class="size-fit-note">True to size</span>
-              </div>
-              <div class="size-grid" id="size-grid" role="radiogroup" aria-label="Shoe sizes">
-                <button type="button" class="size-btn" data-size="US 7">7</button>
-                <button type="button" class="size-btn" data-size="US 7.5">7.5</button>
-                <button type="button" class="size-btn" data-size="US 8">8</button>
-                <button type="button" class="size-btn" data-size="US 8.5">8.5</button>
-                <button type="button" class="size-btn active" data-size="US 9">9</button>
-                <button type="button" class="size-btn" data-size="US 9.5">9.5</button>
-                <button type="button" class="size-btn" data-size="US 10">10</button>
-                <button type="button" class="size-btn" data-size="US 10.5">10.5</button>
-                <button type="button" class="size-btn" data-size="US 11">11</button>
-                <button type="button" class="size-btn" data-size="US 12">12</button>
-              </div>
+            <div class="size-grid" id="size-grid" role="radiogroup" aria-label="US Size">
+              <button type="button" class="size-btn" data-size="US 7">7</button>
+              <button type="button" class="size-btn" data-size="US 7.5">7.5</button>
+              <button type="button" class="size-btn" data-size="US 8">8</button>
+              <button type="button" class="size-btn" data-size="US 8.5">8.5</button>
+              <button type="button" class="size-btn active" data-size="US 9">9</button>
+              <button type="button" class="size-btn" data-size="US 9.5">9.5</button>
+              <button type="button" class="size-btn" data-size="US 10">10</button>
+              <button type="button" class="size-btn" data-size="US 10.5">10.5</button>
+              <button type="button" class="size-btn" data-size="US 11">11</button>
+              <button type="button" class="size-btn" data-size="US 12">12</button>
             </div>
 
-            <div class="reserve-cta-row">
-              <button type="button" class="btn-primary btn-large" id="reserve-submit">Add to Bag — $220</button>
-            </div>
-            <p class="reserve-footnote">Complimentary express shipping &amp; 30-day wear trial included.</p>
+            <button type="button" class="btn-primary btn-large" id="reserve-submit">Add to Bag &mdash; $220</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="section-container footer-inner">
-      <span>KINETIC // 03 — Studio Footwear</span>
-      <span>Scroll-Driven Colorway Edition</span>
-    </div>
-  </footer>
-
-  <!-- Floating Bottom Colorway Scrubber -->
-  <aside class="color-dock" id="color-dock" aria-label="Quick colorway jump">
+  <!-- Floating Bottom Colorway Dock -->
+  <aside class="color-dock" id="color-dock" aria-label="Colorway dock">
     <div class="dock-swatches" id="dock-swatches">
-      <button type="button" class="dock-swatch active" id="dock-0" data-index="0" aria-label="Jump to Chalk and Bone">
+      <button type="button" class="dock-swatch active" id="dock-0" data-index="0" aria-label="Chalk and Bone">
         <span class="dock-dot" style="background: linear-gradient(135deg, #EAE6DD 50%, #C9643B 50%)"></span>
         <span class="dock-label">Chalk</span>
       </button>
-      <button type="button" class="dock-swatch" id="dock-1" data-index="1" aria-label="Jump to Obsidian and Ember">
+      <button type="button" class="dock-swatch" id="dock-1" data-index="1" aria-label="Obsidian and Ember">
         <span class="dock-dot" style="background: linear-gradient(135deg, #252629 50%, #D95829 50%)"></span>
         <span class="dock-label">Obsidian</span>
       </button>
-      <button type="button" class="dock-swatch" id="dock-2" data-index="2" aria-label="Jump to Sage and Slate">
+      <button type="button" class="dock-swatch" id="dock-2" data-index="2" aria-label="Sage and Slate">
         <span class="dock-dot" style="background: linear-gradient(135deg, #B5C2B4 50%, #4E633D 50%)"></span>
         <span class="dock-label">Sage</span>
       </button>
-      <button type="button" class="dock-swatch" id="dock-3" data-index="3" aria-label="Jump to Cobalt and Silver">
+      <button type="button" class="dock-swatch" id="dock-3" data-index="3" aria-label="Cobalt and Silver">
         <span class="dock-dot" style="background: linear-gradient(135deg, #CFD4DC 50%, #2A437E 50%)"></span>
         <span class="dock-label">Cobalt</span>
       </button>
+      <a href="#reserve" class="dock-reserve-btn" id="dock-reserve-btn">Reserve</a>
     </div>
     <div class="dock-track" aria-hidden="true">
       <div class="dock-progress" id="dock-progress"></div>
@@ -359,25 +214,26 @@
 
   <!-- Slide-over Bag Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping Bag" hidden>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Bag" hidden>
     <div class="drawer-header">
-      <h2 class="drawer-title">Your Bag</h2>
-      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close bag">&times;</button>
+      <h2 class="drawer-title">Bag</h2>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close">&times;</button>
     </div>
-    <div class="drawer-body" id="drawer-body">
-      <p class="drawer-empty" id="drawer-empty">Your bag is currently empty. Scroll through the colorways or select a size to reserve a pair.</p>
+    <div class="drawer-body">
+      <p class="drawer-empty" id="drawer-empty">Empty.</p>
       <ul class="bag-list" id="bag-list"></ul>
     </div>
-    <div class="drawer-footer" id="drawer-footer">
+    <div class="drawer-footer">
       <div class="drawer-total-row">
-        <span>Subtotal</span>
+        <span>Total</span>
         <span id="bag-subtotal">$0</span>
       </div>
-      <button type="button" class="btn-primary btn-large" id="checkout-btn" disabled>Proceed to Checkout</button>
-      <p class="checkout-confirm" id="checkout-confirm" hidden>Reservation confirmed. Thank you for stepping into KINETIC // 03.</p>
+      <button type="button" class="btn-primary btn-large" id="checkout-btn" disabled>Checkout</button>
+      <p class="checkout-confirm" id="checkout-confirm" hidden>Reserved.</p>
     </div>
   </aside>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

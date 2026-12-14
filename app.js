@@ -3,108 +3,130 @@
     {
       index: 0,
       code: '01 / 04',
+      num: '01',
+      kicker: '01 // MONOLITH',
+      word: 'CHALK',
       name: 'Chalk & Bone',
       shortName: 'Chalk',
-      image: 'assets/shoe-chalk.jpg',
+      image: 'assets/shoe-chalk.webp',
       bg: [214, 211, 203],
       ink: [26, 25, 22],
-      mutedAlpha: 0.64,
-      surfaceAlpha: 0.36,
-      surfaceStrongAlpha: 0.65,
-      surfaceBase: [255, 255, 255],
+      mutedAlpha: 0.62,
+      surfaceAlpha: 0.34,
+      surfaceStrongAlpha: 0.64,
       borderAlpha: 0.14,
       accent: [201, 100, 59],
       accentInk: [252, 250, 246],
-      dockBg: [245, 243, 238, 0.82],
+      dockBg: [245, 243, 238, 0.8],
       swatches: ['#EAE6DD', '#C8BCA8', '#E6E1D5', '#C9643B'],
       hotspots: {
-        heel: { tag: '01 // HEEL TAB', title: 'Terracotta Pull Loop', desc: 'High-tenacity woven webbing dyed in warm terracotta against unbleached bone knit.' },
-        upper: { tag: '02 // ENGINEERED KNIT', title: 'Alabaster Mono-Knit', desc: 'Open-cell forefoot weave paired with warm sand suede overlays for breathable lockdown.' },
-        sole: { tag: '03 // MIDSOLE CHASSIS', title: 'Ivory Nitrogen EVA', desc: 'Dual-density supercritical cushioning sculpted for balanced heel-to-toe energy return.' }
+        heel: { tag: '01', title: 'Terracotta Pull Tab' },
+        upper: { tag: '02', title: 'Alabaster Mono-Knit' },
+        sole: { tag: '03', title: 'Ivory Nitrogen EVA' }
       }
     },
     {
       index: 1,
       code: '02 / 04',
+      num: '02',
+      kicker: '02 // NIGHT CADENCE',
+      word: 'OBSIDIAN',
       name: 'Obsidian & Ember',
       shortName: 'Obsidian',
-      image: 'assets/shoe-obsidian.jpg',
-      bg: [28, 29, 31],
-      ink: [243, 241, 236],
-      mutedAlpha: 0.68,
+      image: 'assets/shoe-obsidian.webp',
+      bg: [22, 23, 26],
+      ink: [244, 242, 237],
+      mutedAlpha: 0.66,
       surfaceAlpha: 0.08,
       surfaceStrongAlpha: 0.16,
-      surfaceBase: [255, 255, 255],
       borderAlpha: 0.16,
       accent: [232, 90, 42],
       accentInk: [255, 255, 255],
-      dockBg: [34, 35, 38, 0.84],
+      dockBg: [30, 31, 35, 0.84],
       swatches: ['#3A3B3E', '#202124', '#2D2E32', '#E85A2A'],
       hotspots: {
-        heel: { tag: '01 // HEEL TAB', title: 'Burnt Ember Anchor', desc: 'High-visibility ember webbing tab contrasting sharply against matte stealth charcoal.' },
-        upper: { tag: '02 // ENGINEERED KNIT', title: 'Carbon Stealth Knit', desc: 'Matte black engineered mesh fused with low-sheen obsidian nubuck panels.' },
-        sole: { tag: '03 // MIDSOLE CHASSIS', title: 'Graphite Nitrogen EVA', desc: 'Stealth-dyed dual-density foam enclosing an internal carbon propulsion shank.' }
+        heel: { tag: '01', title: 'Burnt Ember Tab' },
+        upper: { tag: '02', title: 'Carbon Stealth Knit' },
+        sole: { tag: '03', title: 'Graphite Nitrogen EVA' }
       }
     },
     {
       index: 2,
       code: '03 / 04',
+      num: '03',
+      kicker: '03 // TERRAIN',
+      word: 'SAGE',
       name: 'Sage & Slate',
       shortName: 'Sage',
-      image: 'assets/shoe-sage.jpg',
-      bg: [198, 204, 195],
+      image: 'assets/shoe-sage.webp',
+      bg: [196, 203, 193],
       ink: [24, 33, 27],
-      mutedAlpha: 0.66,
+      mutedAlpha: 0.64,
       surfaceAlpha: 0.34,
       surfaceStrongAlpha: 0.62,
-      surfaceBase: [255, 255, 255],
       borderAlpha: 0.14,
       accent: [72, 107, 83],
       accentInk: [248, 250, 247],
       dockBg: [228, 233, 226, 0.82],
       swatches: ['#B5C2B4', '#8F8F78', '#E3DFD6', '#4E633D'],
       hotspots: {
-        heel: { tag: '01 // HEEL TAB', title: 'Alpine Moss Loop', desc: 'Deep forest moss woven pull tab grounding the mineral sage upper.' },
-        upper: { tag: '02 // ENGINEERED KNIT', title: 'Mineral Sage Weave', desc: 'Breathable sage knit paired with water-repellent olive-slate suede quarters.' },
-        sole: { tag: '03 // MIDSOLE CHASSIS', title: 'Limestone Cushion Core', desc: 'Natural limestone-toned EVA foam calibrated for wet-pavement stability.' }
+        heel: { tag: '01', title: 'Alpine Moss Tab' },
+        upper: { tag: '02', title: 'Mineral Sage Knit' },
+        sole: { tag: '03', title: 'Limestone EVA' }
       }
     },
     {
       index: 3,
       code: '04 / 04',
+      num: '04',
+      kicker: '04 // VELOCITY',
+      word: 'COBALT',
       name: 'Cobalt & Silver',
       shortName: 'Cobalt',
-      image: 'assets/shoe-cobalt.jpg',
-      bg: [198, 207, 216],
+      image: 'assets/shoe-cobalt.webp',
+      bg: [197, 207, 217],
       ink: [17, 24, 39],
-      mutedAlpha: 0.66,
+      mutedAlpha: 0.64,
       surfaceAlpha: 0.36,
       surfaceStrongAlpha: 0.66,
-      surfaceBase: [255, 255, 255],
       borderAlpha: 0.14,
       accent: [37, 88, 212],
       accentInk: [255, 255, 255],
       dockBg: [228, 235, 243, 0.82],
       swatches: ['#CFD4DC', '#2A437E', '#E6EAF0', '#1D52B8'],
       hotspots: {
-        heel: { tag: '01 // HEEL TAB', title: 'Electric Cobalt Tab', desc: 'Saturated royal cobalt heel loop engineered for rapid slip-on entry.' },
-        upper: { tag: '02 // ENGINEERED KNIT', title: 'Glacial Silver Knit', desc: 'Metallic cool-silver mesh locked inside deep royal cobalt suede overlays.' },
-        sole: { tag: '03 // MIDSOLE CHASSIS', title: 'Ice-White Rocker Sole', desc: 'Crisp glacial midsole with decoupled lateral crash pad and high-grip rubber pods.' }
+        heel: { tag: '01', title: 'Electric Blue Tab' },
+        upper: { tag: '02', title: 'Glacial Silver Knit' },
+        sole: { tag: '03', title: 'Ice-White Rocker EVA' }
       }
     }
   ];
 
   const root = document.documentElement;
-  const chapters = Array.from(document.querySelectorAll('.color-chapter'));
-  const layers = COLORWAYS.map((_, i) => document.getElementById(`layer-${i}`));
+  const chapters = Array.from(document.querySelectorAll('.scroll-chapter'));
   const dockSwatches = Array.from(document.querySelectorAll('.dock-swatch'));
+  const railDots = Array.from(document.querySelectorAll('.rail-dot'));
   const dockProgress = document.getElementById('dock-progress');
+
   const statusCode = document.getElementById('status-code');
   const statusName = document.getElementById('status-name');
-  const scrollCue = document.getElementById('scroll-cue');
-  const paletteChips = document.getElementById('active-palette-chips');
-  const shoeViewport = document.getElementById('shoe-viewport');
-  const shoeStack = document.getElementById('shoe-stack');
+  const kineticNum = document.getElementById('kinetic-num');
+  const kineticWord = document.getElementById('kinetic-word');
+  const captionKicker = document.getElementById('caption-kicker');
+  const captionTitle = document.getElementById('caption-title');
+  const captionSwatches = document.getElementById('caption-swatches');
+  const angleReadout = document.getElementById('angle-readout');
+  const dragHint = document.getElementById('drag-hint');
+
+  const spinToggle = document.getElementById('spin-toggle');
+  const fxToggle = document.getElementById('fx-toggle');
+  const fxLabel = document.getElementById('fx-label');
+
+  const canvasStage = document.getElementById('canvas-stage');
+  const canvasEl = document.getElementById('kinetic-canvas');
+  const shoeFallback = document.getElementById('shoe-fallback');
+  const fallbackStack = document.getElementById('fallback-stack');
+  const fallbackLayers = COLORWAYS.map((_, i) => document.getElementById(`fb-${i}`));
 
   const hotspotBtns = {
     heel: document.getElementById('hotspot-heel'),
@@ -114,11 +136,7 @@
   const hotspotCard = document.getElementById('hotspot-card');
   const hotspotTag = document.getElementById('hotspot-tag');
   const hotspotTitle = document.getElementById('hotspot-title');
-  const hotspotDesc = document.getElementById('hotspot-desc');
   const hotspotClose = document.getElementById('hotspot-close');
-
-  const modeDissolve = document.getElementById('mode-dissolve');
-  const modeSweep = document.getElementById('mode-sweep');
 
   const reserveImg = document.getElementById('reserve-preview-img');
   const reserveColorLabel = document.getElementById('reserve-colorway-label');
@@ -137,44 +155,113 @@
   const checkoutBtn = document.getElementById('checkout-btn');
   const checkoutConfirm = document.getElementById('checkout-confirm');
 
-  let morphMode = 'dissolve'; // 'dissolve' | 'sweep'
+  let fxMode = 'wave'; // 'wave' | 'dissolve'
+  let autoSpin = true;
   let activeIndex = 0;
   let selectedReserveColor = 0;
   let selectedSize = 'US 9';
   let openHotspot = null;
   let bag = [];
 
-  // Smooth tilt state
-  let targetTiltX = 0;
-  let targetTiltY = 0;
-  let currentTiltX = 0;
-  let currentTiltY = 0;
+  // 3D rotation & physics state
+  let scrollPos = 0;
+  let smoothScrollPos = 0;
+  let lastScrollY = window.scrollY;
+  let scrollVelocity = 0;
+
+  let spinAngle = 0.25; // slight 3/4 initial hero angle
+  let dragRotY = 0;
+  let dragRotX = 0.08;
+  let velY = 0;
+  let velX = 0;
+  let isDragging = false;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+  let pointerNormX = 0;
+  let pointerNormY = 0;
+  let hasInteracted = false;
+
+  // Color state for WebGL uniforms
+  let currentColorState = {
+    i0: 0,
+    i1: 0,
+    t: 0,
+    accent: [201 / 255, 100 / 255, 59 / 255],
+    ink: [26 / 255, 25 / 255, 22 / 255]
+  };
 
   function lerp(a, b, t) {
     return a + (b - a) * t;
   }
 
   function lerpRgb(c1, c2, t) {
-    const r = Math.round(lerp(c1[0], c2[0], t));
-    const g = Math.round(lerp(c1[1], c2[1], t));
-    const b = Math.round(lerp(c1[2], c2[2], t));
-    return `rgb(${r}, ${g}, ${b})`;
+    return `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
   }
 
   function lerpRgba(c1, c2, t) {
-    const r = Math.round(lerp(c1[0], c2[0], t));
-    const g = Math.round(lerp(c1[1], c2[1], t));
-    const b = Math.round(lerp(c1[2], c2[2], t));
-    const a = lerp(c1[3], c2[3], t).toFixed(3);
-    return `rgba(${r}, ${g}, ${b}, ${a})`;
+    return `rgba(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))}, ${lerp(c1[3], c2[3], t).toFixed(3)})`;
   }
 
-  function computeScrollColorPosition() {
-    // Map reading focal point against each chapter's vertical center so scrolling smoothly interpolates [0..3]
-    const focalRatio = window.innerWidth <= 960 ? 0.72 : 0.5;
-    const viewportMid = window.scrollY + window.innerHeight * focalRatio;
-    const centers = chapters.map((ch) => ch.offsetTop + ch.offsetHeight * 0.5);
+  // Cursor spotlight tracking
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      const px = (e.clientX / window.innerWidth) * 100;
+      const py = (e.clientY / window.innerHeight) * 100;
+      root.style.setProperty('--mx', `${px.toFixed(1)}%`);
+      root.style.setProperty('--my', `${py.toFixed(1)}%`);
+      pointerNormX = (e.clientX / window.innerWidth) - 0.5;
+      pointerNormY = (e.clientY / window.innerHeight) - 0.5;
+    },
+    { passive: true }
+  );
 
+  // Drag-to-rotate 360° in 3D with inertia
+  canvasStage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || e.target.closest('a')) return;
+    isDragging = true;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+    velX = 0;
+    velY = 0;
+    canvasStage.setPointerCapture(e.pointerId);
+    if (!hasInteracted) {
+      hasInteracted = true;
+      dragHint.classList.add('is-hidden');
+    }
+  });
+
+  canvasStage.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastPointerX;
+    const dy = e.clientY - lastPointerY;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+
+    const rotDeltaY = dx * 0.011;
+    const rotDeltaX = dy * 0.008;
+    dragRotY += rotDeltaY;
+    dragRotX = Math.max(-0.75, Math.min(0.75, dragRotX + rotDeltaX));
+    velY = rotDeltaY;
+    velX = rotDeltaX;
+  });
+
+  function stopDragging() {
+    isDragging = false;
+  }
+  canvasStage.addEventListener('pointerup', stopDragging);
+  canvasStage.addEventListener('pointercancel', stopDragging);
+
+  canvasStage.addEventListener('dblclick', () => {
+    dragRotX = 0.08;
+    velX = 0;
+    velY = 0.08;
+  });
+
+  function computeScrollColorPosition() {
+    const viewportMid = window.scrollY + window.innerHeight * 0.5;
+    const centers = chapters.map((ch) => ch.offsetTop + ch.offsetHeight * 0.5);
+    if (!centers.length) return 0;
     if (viewportMid <= centers[0]) return 0;
     const last = centers.length - 1;
     if (viewportMid >= centers[last]) return last;
@@ -182,9 +269,7 @@
     for (let i = 0; i < last; i++) {
       if (viewportMid >= centers[i] && viewportMid <= centers[i + 1]) {
         const span = Math.max(1, centers[i + 1] - centers[i]);
-        const localT = (viewportMid - centers[i]) / span;
-        // Gentle S-curve easing inside transition zone while keeping continuous scroll scrub
-        return i + localT;
+        return i + (viewportMid - centers[i]) / span;
       }
     }
     return 0;
@@ -199,16 +284,22 @@
     const c0 = COLORWAYS[i0];
     const c1 = COLORWAYS[i1];
 
+    const accR = Math.round(lerp(c0.accent[0], c1.accent[0], t));
+    const accG = Math.round(lerp(c0.accent[1], c1.accent[1], t));
+    const accB = Math.round(lerp(c0.accent[2], c1.accent[2], t));
+
+    const inkR = Math.round(lerp(c0.ink[0], c1.ink[0], t));
+    const inkG = Math.round(lerp(c0.ink[1], c1.ink[1], t));
+    const inkB = Math.round(lerp(c0.ink[2], c1.ink[2], t));
+
     root.style.setProperty('--bg', lerpRgb(c0.bg, c1.bg, t));
-    root.style.setProperty('--ink', lerpRgb(c0.ink, c1.ink, t));
-    root.style.setProperty('--accent', lerpRgb(c0.accent, c1.accent, t));
+    root.style.setProperty('--ink', `rgb(${inkR}, ${inkG}, ${inkB})`);
+    root.style.setProperty('--accent', `rgb(${accR}, ${accG}, ${accB})`);
+    root.style.setProperty('--accent-rgb', `${accR}, ${accG}, ${accB}`);
     root.style.setProperty('--accent-ink', lerpRgb(c0.accentInk, c1.accentInk, t));
     root.style.setProperty('--dock-bg', lerpRgba(c0.dockBg, c1.dockBg, t));
 
     const mutedA = lerp(c0.mutedAlpha, c1.mutedAlpha, t).toFixed(3);
-    const inkR = Math.round(lerp(c0.ink[0], c1.ink[0], t));
-    const inkG = Math.round(lerp(c0.ink[1], c1.ink[1], t));
-    const inkB = Math.round(lerp(c0.ink[2], c1.ink[2], t));
     root.style.setProperty('--muted', `rgba(${inkR}, ${inkG}, ${inkB}, ${mutedA})`);
 
     const borderA = lerp(c0.borderAlpha, c1.borderAlpha, t).toFixed(3);
@@ -219,55 +310,33 @@
     root.style.setProperty('--surface', `rgba(255, 255, 255, ${surfA})`);
     root.style.setProperty('--surface-strong', `rgba(255, 255, 255, ${surfStrongA})`);
 
-    // Update shoe layers
-    layers.forEach((img, idx) => {
-      if (morphMode === 'dissolve') {
-        img.style.clipPath = 'none';
-        if (idx === i0 && idx === i1) {
-          img.style.opacity = '1';
-          img.style.zIndex = '2';
-        } else if (idx === i0) {
-          img.style.opacity = '1';
-          img.style.zIndex = '1';
-        } else if (idx === i1) {
-          img.style.opacity = t.toFixed(4);
-          img.style.zIndex = '2';
-        } else {
-          img.style.opacity = '0';
-          img.style.zIndex = '0';
-        }
+    currentColorState.i0 = i0;
+    currentColorState.i1 = i1;
+    currentColorState.t = t;
+    currentColorState.accent = [accR / 255, accG / 255, accB / 255];
+    currentColorState.ink = [inkR / 255, inkG / 255, inkB / 255];
+
+    // Parallax kinetic watermark drift
+    const driftX = (clamped - 1.5) * -45;
+    kineticWord.style.transform = `translate3d(${driftX.toFixed(1)}px, 0, 0)`;
+    kineticNum.style.transform = `translate3d(0, ${(clamped * -18).toFixed(1)}px, 0)`;
+
+    // Update fallback opacity if active
+    fallbackLayers.forEach((img, idx) => {
+      if (!img) return;
+      if (idx === i0 && idx === i1) {
+        img.style.opacity = '1';
+      } else if (idx === i0) {
+        img.style.opacity = (1 - t).toFixed(4);
+      } else if (idx === i1) {
+        img.style.opacity = t.toFixed(4);
       } else {
-        // Sweep wipe mode: new colorway wipes left-to-right across the identical shoe silhouette
-        if (idx === i0 && idx === i1) {
-          img.style.opacity = '1';
-          img.style.clipPath = 'inset(0 0 0 0)';
-          img.style.zIndex = '2';
-        } else if (idx === i0) {
-          img.style.opacity = '1';
-          img.style.clipPath = 'inset(0 0 0 0)';
-          img.style.zIndex = '1';
-        } else if (idx === i1) {
-          const rightPct = ((1 - t) * 100).toFixed(2);
-          img.style.opacity = '1';
-          img.style.clipPath = `inset(0 ${rightPct}% 0 0)`;
-          img.style.zIndex = '2';
-        } else {
-          img.style.opacity = '0';
-          img.style.clipPath = 'inset(0 100% 0 0)';
-          img.style.zIndex = '0';
-        }
+        img.style.opacity = '0';
       }
     });
 
-    // Update dock progress bar
     const progressPct = (clamped / (COLORWAYS.length - 1)) * 100;
     dockProgress.style.width = `${progressPct.toFixed(2)}%`;
-
-    if (window.scrollY > 40) {
-      scrollCue.classList.add('is-hidden');
-    } else {
-      scrollCue.classList.remove('is-hidden');
-    }
 
     const nearest = Math.round(clamped);
     if (nearest !== activeIndex) {
@@ -281,19 +350,21 @@
 
     statusCode.textContent = cw.code;
     statusName.textContent = cw.name;
+    kineticNum.textContent = cw.num;
+    kineticWord.textContent = cw.word;
+    captionKicker.textContent = cw.kicker;
+    captionTitle.textContent = cw.name;
 
-    chapters.forEach((ch, i) => ch.classList.toggle('is-active', i === idx));
-    dockSwatches.forEach((btn, i) => btn.classList.toggle('active', i === idx));
-
-    paletteChips.innerHTML = cw.swatches
-      .map((hex) => `<span class="palette-chip" style="background:${hex}" title="${hex}"></span>`)
+    captionSwatches.innerHTML = cw.swatches
+      .map((hex) => `<span class="palette-chip" style="background:${hex}"></span>`)
       .join('');
+
+    dockSwatches.forEach((btn, i) => btn.classList.toggle('active', i === idx));
+    railDots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
 
     if (openHotspot) {
       renderHotspot(openHotspot);
     }
-
-    // Sync reserve preview automatically as user scrolls
     selectReserveColor(idx);
   }
 
@@ -302,12 +373,8 @@
     const data = COLORWAYS[activeIndex].hotspots[key];
     hotspotTag.textContent = data.tag;
     hotspotTitle.textContent = data.title;
-    hotspotDesc.textContent = data.desc;
     hotspotCard.hidden = false;
-
-    Object.entries(hotspotBtns).forEach(([k, btn]) => {
-      btn.classList.toggle('is-open', k === key);
-    });
+    Object.entries(hotspotBtns).forEach(([k, btn]) => btn.classList.toggle('is-open', k === key));
   }
 
   function closeHotspot() {
@@ -321,8 +388,7 @@
     const cw = COLORWAYS[idx];
     reserveImg.src = cw.image;
     reserveImg.alt = `KINETIC 03 in ${cw.name}`;
-    reserveColorLabel.textContent = `${cw.code.split(' ')[0]} — ${cw.name}`;
-
+    reserveColorLabel.textContent = cw.name;
     Array.from(reservePillsContainer.children).forEach((pill, i) => {
       pill.classList.toggle('active', i === idx);
     });
@@ -339,16 +405,14 @@
 
     reservePillsContainer.querySelectorAll('.reserve-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.color);
-        selectReserveColor(idx);
+        selectReserveColor(Number(btn.dataset.color));
       });
     });
   }
 
   function renderBag() {
     bagCount.textContent = String(bag.length);
-    const total = bag.length * 220;
-    bagSubtotal.textContent = `$${total}`;
+    bagSubtotal.textContent = `$${bag.length * 220}`;
     checkoutBtn.disabled = bag.length === 0;
     drawerEmpty.hidden = bag.length > 0;
     checkoutConfirm.hidden = true;
@@ -359,7 +423,7 @@
       <li class="bag-item">
         <img src="${item.image}" alt="${item.name}" />
         <div>
-          <p class="bag-item-title">KINETIC // 03 — ${item.name}</p>
+          <p class="bag-item-title">${item.name}</p>
           <p class="bag-item-meta">${item.size} &middot; $220</p>
         </div>
         <button type="button" class="bag-remove" data-remove="${i}">Remove</button>
@@ -369,8 +433,7 @@
 
     bagList.querySelectorAll('.bag-remove').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.remove);
-        bag.splice(idx, 1);
+        bag.splice(Number(btn.dataset.remove), 1);
         renderBag();
       });
     });
@@ -378,90 +441,553 @@
 
   function addToBag(colorIdx, size) {
     const cw = COLORWAYS[colorIdx];
-    bag.push({
-      name: cw.name,
-      image: cw.image,
-      size
-    });
+    bag.push({ name: cw.name, image: cw.image, size });
     renderBag();
-    openDrawer();
-  }
-
-  function openDrawer() {
     bagDrawer.hidden = false;
     drawerBackdrop.hidden = false;
   }
 
-  function closeDrawer() {
-    bagDrawer.hidden = true;
-    drawerBackdrop.hidden = true;
-  }
+  // =========================================================================
+  // THREE.JS VOLUMETRIC 3D SNEAKER ENGINE
+  // =========================================================================
+  let threeEngine = null;
 
-  // Smooth animation frame loop for both scroll interpolation and subtle 3D tilt
-  let needsScrollSync = true;
-  window.addEventListener(
-    'scroll',
-    () => {
-      needsScrollSync = true;
-    },
-    { passive: true }
-  );
-  window.addEventListener('resize', () => {
-    needsScrollSync = true;
-  });
+  function initThreeEngine() {
+    if (!window.THREE) return null;
+    const THREE = window.THREE;
 
-  shoeViewport.addEventListener('mousemove', (e) => {
-    const rect = shoeViewport.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    targetTiltY = nx * 7;
-    targetTiltX = -ny * 5;
-  });
-
-  shoeViewport.addEventListener('mouseleave', () => {
-    targetTiltX = 0;
-    targetTiltY = 0;
-  });
-
-  function tick(now) {
-    if (needsScrollSync) {
-      const pos = computeScrollColorPosition();
-      applyThemeAtPosition(pos);
-      needsScrollSync = false;
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvasEl,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+    } catch (err) {
+      return null;
     }
 
-    currentTiltX = lerp(currentTiltX, targetTiltX, 0.08);
-    currentTiltY = lerp(currentTiltY, targetTiltY, 0.08);
-    const floatY = Math.sin(now * 0.0016) * 5;
-    shoeStack.style.transform = `translate3d(0, ${floatY.toFixed(2)}px, 0) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(canvasStage.clientWidth, canvasStage.clientHeight, false);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      36,
+      canvasStage.clientWidth / Math.max(1, canvasStage.clientHeight),
+      0.1,
+      50
+    );
+    camera.position.set(0, 0.15, 7.6);
+
+    const shoeGroup = new THREE.Group();
+    scene.add(shoeGroup);
+
+    // Load 4 colorway textures + depth heightmap
+    const texLoader = new THREE.TextureLoader();
+    const colorTextures = COLORWAYS.map((cw) => {
+      const t = texLoader.load(cw.image);
+      t.minFilter = THREE.LinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      return t;
+    });
+    const depthTexture = texLoader.load('assets/shoe-depth.png');
+    depthTexture.minFilter = THREE.LinearFilter;
+    depthTexture.magFilter = THREE.LinearFilter;
+    depthTexture.generateMipmaps = false;
+
+    // Build closed bilateral 3D sculpted sneaker mesh (front + back shells welded along silhouette edge)
+    const W = 4.6;
+    const H = W * (540 / 960);
+    const segX = 160;
+    const segY = 90;
+
+    function buildSculptedShoeGeometry() {
+      const cols = segX + 1;
+      const rows = segY + 1;
+      const perSide = cols * rows;
+      const totalVerts = perSide * 2;
+
+      const positions = new Float32Array(totalVerts * 3);
+      const uvs = new Float32Array(totalVerts * 2);
+      const sides = new Float32Array(totalVerts);
+      const indices = [];
+
+      for (let s = 0; s < 2; s++) {
+        const sideVal = s === 0 ? 1.0 : -1.0;
+        const base = s * perSide;
+        for (let iy = 0; iy <= segY; iy++) {
+          const v = 1 - iy / segY;
+          const y = (0.5 - iy / segY) * H;
+          for (let ix = 0; ix <= segX; ix++) {
+            const u = ix / segX;
+            const x = (u - 0.5) * W;
+            const idx = base + iy * cols + ix;
+            positions[idx * 3] = x;
+            positions[idx * 3 + 1] = y;
+            positions[idx * 3 + 2] = 0;
+            uvs[idx * 2] = u;
+            uvs[idx * 2 + 1] = v;
+            sides[idx] = sideVal;
+          }
+        }
+
+        for (let iy = 0; iy < segY; iy++) {
+          for (let ix = 0; ix < segX; ix++) {
+            const a = base + iy * cols + ix;
+            const b = a + 1;
+            const c = a + cols;
+            const d = c + 1;
+            if (s === 0) {
+              indices.push(a, c, b);
+              indices.push(b, c, d);
+            } else {
+              indices.push(a, b, c);
+              indices.push(b, d, c);
+            }
+          }
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+      geo.setAttribute('aSide', new THREE.BufferAttribute(sides, 1));
+      geo.setIndex(indices);
+      return geo;
+    }
+
+    const uniforms = {
+      uTex0: { value: colorTextures[0] },
+      uTex1: { value: colorTextures[0] },
+      uDepth: { value: depthTexture },
+      uMix: { value: 0 },
+      uWaveMode: { value: 1.0 },
+      uTime: { value: 0 },
+      uDepthScale: { value: 0.56 },
+      uAccent: { value: new THREE.Color(201 / 255, 100 / 255, 59 / 255) },
+      uLightDir: { value: new THREE.Vector3(0.55, 0.72, 0.85).normalize() }
+    };
+
+    const shoeMaterial = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: false,
+      side: THREE.FrontSide,
+      vertexShader: `
+        attribute float aSide;
+        uniform sampler2D uTex0;
+        uniform sampler2D uDepth;
+        uniform float uDepthScale;
+        uniform float uTime;
+        varying vec2 vUv;
+        varying float vSide;
+        varying vec3 vWorldPos;
+        varying vec3 vAxisX;
+        varying vec3 vAxisY;
+        varying vec3 vAxisZ;
+
+        void main() {
+          vUv = uv;
+          vSide = aSide;
+
+          float d = texture2D(uDepth, uv).r;
+          // 5-tap neighborhood minimum alpha across 1.5 grid cells guarantees all boundary triangles sit flat at z=0
+          vec2 stepUv = vec2(1.0 / 120.0, 1.0 / 68.0);
+          float aC = texture2D(uTex0, uv).a;
+          float aL = texture2D(uTex0, uv - vec2(stepUv.x, 0.0)).a;
+          float aR = texture2D(uTex0, uv + vec2(stepUv.x, 0.0)).a;
+          float aD = texture2D(uTex0, uv - vec2(0.0, stepUv.y)).a;
+          float aU = texture2D(uTex0, uv + vec2(0.0, stepUv.y)).a;
+          float aMin = min(aC, min(min(aL, aR), min(aD, aU)));
+
+          float weld = smoothstep(0.45, 0.95, aMin);
+          float sculpted = d * weld;
+
+          vec3 pos = position;
+          pos.z = aSide * sculpted * uDepthScale;
+          pos.z += sin((uv.x - 0.35) * 3.14159) * 0.035 * sculpted;
+
+          vAxisX = normalize(modelMatrix[0].xyz);
+          vAxisY = normalize(modelMatrix[1].xyz);
+          vAxisZ = normalize(modelMatrix[2].xyz);
+
+          vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+          vWorldPos = worldPos.xyz;
+          gl_Position = projectionMatrix * viewMatrix * worldPos;
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uTex0;
+        uniform sampler2D uTex1;
+        uniform sampler2D uDepth;
+        uniform float uMix;
+        uniform float uWaveMode;
+        uniform float uTime;
+        uniform float uDepthScale;
+        uniform vec3 uAccent;
+        uniform vec3 uLightDir;
+
+        varying vec2 vUv;
+        varying float vSide;
+        varying vec3 vWorldPos;
+        varying vec3 vAxisX;
+        varying vec3 vAxisY;
+        varying vec3 vAxisZ;
+
+        void main() {
+          vec4 c0 = texture2D(uTex0, vUv);
+          vec4 c1 = texture2D(uTex1, vUv);
+
+          // Discard outside silhouette (well past the z=0 welded rim)
+          float alpha = mix(c0.a, c1.a, uMix);
+          if (alpha < 0.22) discard;
+
+          // Smooth 3D normal from depth heightfield that wraps continuously across the z=0 midline
+          vec2 texel = vec2(0.006, 0.01);
+          float dCur = texture2D(uDepth, vUv).r;
+          float dL = texture2D(uDepth, vUv - vec2(texel.x, 0.0)).r;
+          float dR = texture2D(uDepth, vUv + vec2(texel.x, 0.0)).r;
+          float dD = texture2D(uDepth, vUv - vec2(0.0, texel.y)).r;
+          float dU = texture2D(uDepth, vUv + vec2(0.0, texel.y)).r;
+
+          float nx = clamp((dL - dR) * uDepthScale * 6.5, -1.0, 1.0);
+          float ny = clamp((dD - dU) * uDepthScale * 6.5, -1.0, 1.0);
+          float nz = vSide * mix(0.06, 0.85, smoothstep(0.05, 0.42, dCur));
+          vec3 localN = normalize(vec3(nx, ny, nz));
+          vec3 worldN = normalize(vAxisX * localN.x + vAxisY * localN.y + vAxisZ * localN.z);
+          vec3 viewDir = normalize(cameraPosition - vWorldPos);
+
+          // Colorway transition: Chromatic Wave FX vs Smooth Dissolve
+          vec3 baseCol;
+          float waveEdgeGlow = 0.0;
+          if (uWaveMode > 0.5) {
+            float waveCoord = vUv.x * 0.88 + vUv.y * 0.22 + sin(vUv.y * 14.0 + uTime * 3.2) * 0.035;
+            float edge = smoothstep(uMix - 0.11, uMix + 0.02, waveCoord);
+            float blend = 1.0 - edge;
+            baseCol = mix(c0.rgb, c1.rgb, blend);
+
+            float transActive = sin(clamp(uMix, 0.0, 1.0) * 3.14159);
+            float band = exp(-pow((waveCoord - uMix) * 18.0, 2.0));
+            waveEdgeGlow = band * transActive * 0.75;
+          } else {
+            baseCol = mix(c0.rgb, c1.rgb, uMix);
+          }
+
+          // Dynamic 3D Studio Lighting (Key light + soft interior Fresnel)
+          float ndotl = max(dot(worldN, uLightDir), 0.0);
+          float wrapLight = 0.84 + 0.24 * ndotl;
+
+          vec3 halfVec = normalize(uLightDir + viewDir);
+          float spec = pow(max(dot(worldN, halfVec), 0.0), 32.0) * 0.11;
+
+          float rimMask = smoothstep(0.08, 0.45, dCur);
+          float fresnel = pow(1.0 - max(dot(worldN, viewDir), 0.0), 3.4) * rimMask;
+          vec3 rimGlow = uAccent * fresnel * 0.22;
+
+          vec3 finalCol = baseCol * wrapLight + vec3(spec) + rimGlow + uAccent * waveEdgeGlow;
+          gl_FragColor = vec4(finalCol, 1.0);
+        }
+      `
+    });
+
+    const shoeMesh = new THREE.Mesh(buildSculptedShoeGeometry(), shoeMaterial);
+    shoeGroup.add(shoeMesh);
+
+    // 3D Gyroscopic Studio Rings orbiting the sneaker
+    const ringsGroup = new THREE.Group();
+    scene.add(ringsGroup);
+
+    const ringMatA = new THREE.MeshBasicMaterial({
+      color: 0xc9643b,
+      transparent: true,
+      opacity: 0.32
+    });
+    const ringMatB = new THREE.MeshBasicMaterial({
+      color: 0x1a1916,
+      transparent: true,
+      opacity: 0.16
+    });
+
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.008, 12, 140), ringMatA);
+    ring1.rotation.set(Math.PI * 0.38, 0.2, 0);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.92, 0.005, 12, 160), ringMatB);
+    ring2.rotation.set(-Math.PI * 0.32, -0.4, 0.3);
+    const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.006, 12, 120, Math.PI * 1.35), ringMatA);
+    ring3.rotation.set(Math.PI * 0.48, 0.1, 0);
+
+    ringsGroup.add(ring1, ring2, ring3);
+
+    // 3D Floating Nitrogen Micro-Particles (bokeh cloud orbiting around shoe)
+    const particleCount = 160;
+    const pPos = new Float32Array(particleCount * 3);
+    const pScale = new Float32Array(particleCount);
+    const pPhase = new Float32Array(particleCount);
+
+    for (let i = 0; i < particleCount; i++) {
+      const r = 1.9 + Math.random() * 2.5;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      pPos[i * 3 + 1] = (Math.random() - 0.5) * 2.8;
+      pPos[i * 3 + 2] = r * Math.cos(phi);
+      pScale[i] = 0.5 + Math.random() * 1.6;
+      pPhase[i] = Math.random() * Math.PI * 2;
+    }
+
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    particleGeo.setAttribute('aScale', new THREE.BufferAttribute(pScale, 1));
+    particleGeo.setAttribute('aPhase', new THREE.BufferAttribute(pPhase, 1));
+
+    const particleMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uAccent: { value: new THREE.Color(201 / 255, 100 / 255, 59 / 255) },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
+      },
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        attribute float aScale;
+        attribute float aPhase;
+        uniform float uTime;
+        uniform float uPixelRatio;
+        varying float vAlpha;
+
+        void main() {
+          vec3 p = position;
+          p.y += sin(uTime * 0.8 + aPhase) * 0.16;
+          p.x += cos(uTime * 0.5 + aPhase) * 0.08;
+          vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+          gl_PointSize = aScale * 18.0 * uPixelRatio * (1.0 / -mvPosition.z);
+          vAlpha = 0.35 + 0.35 * sin(uTime * 1.4 + aPhase);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uAccent;
+        varying float vAlpha;
+
+        void main() {
+          float dist = length(gl_PointCoord - vec2(0.5));
+          if (dist > 0.5) discard;
+          float glow = pow(1.0 - dist * 2.0, 2.2);
+          gl_FragColor = vec4(mix(uAccent, vec3(1.0), 0.35), glow * vAlpha);
+        }
+      `
+    });
+
+    const particlePoints = new THREE.Points(particleGeo, particleMat);
+    scene.add(particlePoints);
+
+    // Dynamic 3D Contact Shadow Plane underneath shoe
+    const shadowGeo = new THREE.PlaneGeometry(4.4, 1.8);
+    const shadowMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uOpacity: { value: 0.34 }
+      },
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uOpacity;
+        varying vec2 vUv;
+        void main() {
+          vec2 centered = (vUv - 0.5) * 2.0;
+          float r = length(centered);
+          float alpha = exp(-r * r * 2.8) * uOpacity;
+          gl_FragColor = vec4(0.04, 0.04, 0.05, alpha);
+        }
+      `
+    });
+    const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowPlane.rotation.x = -Math.PI * 0.5;
+    shadowPlane.position.y = -1.42;
+    scene.add(shadowPlane);
+
+    // 3D local coordinates for the 3 surface hotspots
+    const hotspotAnchors = {
+      heel: new THREE.Vector3(-1.56, 0.25, 0.24),
+      upper: new THREE.Vector3(0.08, 0.14, 0.48),
+      sole: new THREE.Vector3(-0.22, -0.44, 0.42)
+    };
+    const projVec = new THREE.Vector3();
+    const normalVec = new THREE.Vector3();
+
+    function handleResize() {
+      const w = canvasStage.clientWidth;
+      const h = Math.max(1, canvasStage.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      // Pull camera back slightly on narrow mobile screens so full shoe fits cleanly
+      camera.position.z = w < 640 ? 9.6 : w < 960 ? 8.4 : 7.4;
+      camera.updateProjectionMatrix();
+      particleMat.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
+    }
+
+    window.addEventListener('resize', handleResize);
+    handleResize();
+
+    return {
+      update(timeSec, dt, totalRotY, totalRotX, totalRotZ, bobY, scrollVel) {
+        // Update shader textures & colors
+        uniforms.uTex0.value = colorTextures[currentColorState.i0];
+        uniforms.uTex1.value = colorTextures[currentColorState.i1];
+        uniforms.uMix.value = currentColorState.t;
+        uniforms.uWaveMode.value = fxMode === 'wave' ? 1.0 : 0.0;
+        uniforms.uTime.value = timeSec;
+
+        const [ar, ag, ab] = currentColorState.accent;
+        const [ir, ig, ib] = currentColorState.ink;
+        uniforms.uAccent.value.setRGB(ar, ag, ab);
+        ringMatA.color.setRGB(ar, ag, ab);
+        ringMatB.color.setRGB(ir, ig, ib);
+        particleMat.uniforms.uAccent.value.setRGB(ar, ag, ab);
+        particleMat.uniforms.uTime.value = timeSec;
+
+        // Apply 3D rotations & levitation bob
+        shoeGroup.rotation.set(totalRotX, totalRotY, totalRotZ);
+        shoeGroup.position.y = bobY + 0.06;
+        shoeGroup.updateMatrixWorld();
+
+        // Rotate orbital gyroscopic rings & particle cloud
+        ringsGroup.rotation.y = timeSec * 0.22 + scrollVel * 0.04;
+        ring1.rotation.z = timeSec * 0.35;
+        ring2.rotation.z = -timeSec * 0.24;
+        ring3.rotation.z = timeSec * 0.52;
+        const ringPulse = 1 + Math.min(0.14, Math.abs(scrollVel) * 0.02);
+        ringsGroup.scale.setScalar(ringPulse);
+
+        particlePoints.rotation.y = -timeSec * 0.12 + totalRotY * 0.18;
+        particlePoints.rotation.x = Math.sin(timeSec * 0.3) * 0.08;
+
+        // Reactive floor shadow scales with yaw & bob
+        const shadowScaleX = 0.58 + 0.42 * Math.abs(Math.cos(totalRotY));
+        shadowPlane.scale.set(shadowScaleX, 1.0, 1.0);
+        shadowPlane.rotation.z = -totalRotY;
+        shadowMat.uniforms.uOpacity.value = 0.32 - bobY * 0.45;
+
+        renderer.render(scene, camera);
+
+        // Project 3D hotspots onto screen
+        const cw = canvasStage.clientWidth;
+        const ch = canvasStage.clientHeight;
+        Object.entries(hotspotAnchors).forEach(([key, localPt]) => {
+          const btn = hotspotBtns[key];
+          if (!btn) return;
+          projVec.copy(localPt).applyMatrix4(shoeGroup.matrixWorld).project(camera);
+
+          // Check whether front-facing or wrapped behind the shoe
+          normalVec.set(0, 0, 1).applyQuaternion(shoeGroup.quaternion);
+          const facingFront = normalVec.z > -0.1;
+
+          const sx = (projVec.x * 0.5 + 0.5) * cw;
+          const sy = (-projVec.y * 0.5 + 0.5) * ch;
+          btn.style.transform = `translate3d(${(sx - 15).toFixed(1)}px, ${(sy - 15).toFixed(1)}px, 0)`;
+          btn.style.opacity = facingFront ? '1' : '0.18';
+          btn.style.pointerEvents = facingFront ? 'auto' : 'none';
+        });
+      }
+    };
+  }
+
+  threeEngine = initThreeEngine();
+  if (!threeEngine) {
+    canvasEl.hidden = true;
+    shoeFallback.hidden = false;
+  }
+
+  // =========================================================================
+  // MAIN ANIMATION LOOP (3D Rotation + Scroll Choreography + Inertia)
+  // =========================================================================
+  let lastTime = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) * 0.001);
+    lastTime = now;
+    const timeSec = now * 0.001;
+
+    // Scroll tracking & velocity
+    const currentScrollY = window.scrollY;
+    scrollVelocity = lerp(scrollVelocity, (currentScrollY - lastScrollY) * 0.35, 0.16);
+    lastScrollY = currentScrollY;
+
+    scrollPos = computeScrollColorPosition();
+    smoothScrollPos = lerp(smoothScrollPos, scrollPos, 0.14);
+    applyThemeAtPosition(smoothScrollPos);
+
+    // 3D rotation synthesis: Auto-Orbit 360° + Scroll Turn + Pointer Drag Inertia
+    if (autoSpin && !isDragging) {
+      spinAngle += dt * 0.52;
+    }
+
+    if (!isDragging) {
+      dragRotY += velY;
+      dragRotX = Math.max(-0.75, Math.min(0.75, dragRotX + velX));
+      velY *= 0.94;
+      velX *= 0.92;
+    }
+
+    const scrollSpin = smoothScrollPos * Math.PI * 1.15;
+    const totalRotY = spinAngle + dragRotY + scrollSpin + pointerNormX * 0.28;
+    const totalRotX = dragRotX + Math.sin(timeSec * 0.9) * 0.07 - pointerNormY * 0.2;
+    const totalRotZ = Math.cos(timeSec * 0.7) * 0.045 + Math.max(-0.18, Math.min(0.18, scrollVelocity * 0.005));
+    const bobY = Math.sin(timeSec * 1.8) * 0.07;
+
+    // Update 360° telemetry readout
+    const deg = (((totalRotY * 180) / Math.PI) % 360 + 360) % 360;
+    angleReadout.textContent = `${String(Math.round(deg)).padStart(3, '0')}°`;
+
+    if (threeEngine) {
+      threeEngine.update(timeSec, dt, totalRotY, totalRotX, totalRotZ, bobY, scrollVelocity);
+    } else if (fallbackStack) {
+      const degY = (totalRotY * 180) / Math.PI;
+      const degX = (totalRotX * 180) / Math.PI;
+      fallbackStack.style.transform = `translate3d(0, ${(bobY * 90).toFixed(1)}px, 0) rotateX(${degX.toFixed(1)}deg) rotateY(${degY.toFixed(1)}deg)`;
+    }
 
     requestAnimationFrame(tick);
   }
 
-  // Wire UI interactions
+  // =========================================================================
+  // UI INTERACTIONS
+  // =========================================================================
+  spinToggle.addEventListener('click', () => {
+    autoSpin = !autoSpin;
+    spinToggle.classList.toggle('active', autoSpin);
+    spinToggle.setAttribute('aria-pressed', String(autoSpin));
+  });
+
+  fxToggle.addEventListener('click', () => {
+    fxMode = fxMode === 'wave' ? 'dissolve' : 'wave';
+    fxLabel.textContent = fxMode === 'wave' ? 'Wave FX' : 'Dissolve';
+    fxToggle.classList.toggle('active', fxMode === 'dissolve');
+  });
+
+  function jumpToChapter(idx) {
+    chapters[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   dockSwatches.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.index);
-      chapters[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
+    btn.addEventListener('click', () => jumpToChapter(Number(btn.dataset.index)));
   });
 
-  modeDissolve.addEventListener('click', () => {
-    morphMode = 'dissolve';
-    modeDissolve.classList.add('active');
-    modeSweep.classList.remove('active');
-    needsScrollSync = true;
-  });
-
-  modeSweep.addEventListener('click', () => {
-    morphMode = 'sweep';
-    modeSweep.classList.add('active');
-    modeDissolve.classList.remove('active');
-    needsScrollSync = true;
+  railDots.forEach((dot) => {
+    dot.addEventListener('click', () => jumpToChapter(Number(dot.dataset.index)));
   });
 
   Object.entries(hotspotBtns).forEach(([key, btn]) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (openHotspot === key) {
         closeHotspot();
       } else {
@@ -470,14 +996,6 @@
     });
   });
   hotspotClose.addEventListener('click', closeHotspot);
-
-  document.querySelectorAll('.quick-add').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.colorway);
-      selectReserveColor(idx);
-      addToBag(idx, selectedSize);
-    });
-  });
 
   sizeGrid.querySelectorAll('.size-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -491,16 +1009,25 @@
     addToBag(selectedReserveColor, selectedSize);
   });
 
-  bagTrigger.addEventListener('click', openDrawer);
+  bagTrigger.addEventListener('click', () => {
+    bagDrawer.hidden = false;
+    drawerBackdrop.hidden = false;
+  });
+
+  function closeDrawer() {
+    bagDrawer.hidden = true;
+    drawerBackdrop.hidden = true;
+  }
   drawerClose.addEventListener('click', closeDrawer);
   drawerBackdrop.addEventListener('click', closeDrawer);
+
   checkoutBtn.addEventListener('click', () => {
     bag = [];
     renderBag();
     checkoutConfirm.hidden = false;
   });
 
-  // Initial setup
+  // Initialize
   renderReservePills();
   setActiveColorway(0);
   applyThemeAtPosition(computeScrollColorPosition());
