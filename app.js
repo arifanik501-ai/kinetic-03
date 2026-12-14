@@ -166,6 +166,7 @@
   // 3D rotation & physics state
   let scrollPos = 0;
   let smoothScrollPos = 0;
+  let lastAppliedPos = -999;
   let lastScrollY = window.scrollY;
   let scrollVelocity = 0;
 
@@ -177,9 +178,29 @@
   let isDragging = false;
   let lastPointerX = 0;
   let lastPointerY = 0;
+
   let pointerNormX = 0;
   let pointerNormY = 0;
+  let smoothPointerX = 0;
+  let smoothPointerY = 0;
+  let targetSpotX = 50;
+  let targetSpotY = 50;
+  let smoothSpotX = 50;
+  let smoothSpotY = 50;
   let hasInteracted = false;
+
+  // Cached layout metrics (never read layout inside rAF tick)
+  let chapterCenters = [];
+  let cachedHalfHeight = window.innerHeight * 0.5;
+  let lastDegText = '';
+
+  function refreshLayoutMetrics() {
+    cachedHalfHeight = window.innerHeight * 0.5;
+    chapterCenters = chapters.map((ch) => ch.offsetTop + ch.offsetHeight * 0.5);
+  }
+  refreshLayoutMetrics();
+  window.addEventListener('resize', refreshLayoutMetrics, { passive: true });
+  window.addEventListener('load', refreshLayoutMetrics, { passive: true });
 
   // Color state for WebGL uniforms
   let currentColorState = {
@@ -194,6 +215,14 @@
     return a + (b - a) * t;
   }
 
+  function damp(a, b, lambda, dt) {
+    return lerp(a, b, 1 - Math.exp(-lambda * dt));
+  }
+
+  function smoothstep01(t) {
+    return t * t * (3 - 2 * t);
+  }
+
   function lerpRgb(c1, c2, t) {
     return `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
   }
@@ -202,16 +231,16 @@
     return `rgba(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))}, ${lerp(c1[3], c2[3], t).toFixed(3)})`;
   }
 
-  // Cursor spotlight tracking
+  // Cursor spotlight tracking (damped inside rAF tick)
   window.addEventListener(
     'pointermove',
     (e) => {
-      const px = (e.clientX / window.innerWidth) * 100;
-      const py = (e.clientY / window.innerHeight) * 100;
-      root.style.setProperty('--mx', `${px.toFixed(1)}%`);
-      root.style.setProperty('--my', `${py.toFixed(1)}%`);
-      pointerNormX = (e.clientX / window.innerWidth) - 0.5;
-      pointerNormY = (e.clientY / window.innerHeight) - 0.5;
+      const nx = e.clientX / Math.max(1, window.innerWidth);
+      const ny = e.clientY / Math.max(1, window.innerHeight);
+      targetSpotX = nx * 100;
+      targetSpotY = ny * 100;
+      pointerNormX = nx - 0.5;
+      pointerNormY = ny - 0.5;
     },
     { passive: true }
   );
@@ -238,12 +267,12 @@
     lastPointerX = e.clientX;
     lastPointerY = e.clientY;
 
-    const rotDeltaY = dx * 0.011;
-    const rotDeltaX = dy * 0.008;
+    const rotDeltaY = dx * 0.01;
+    const rotDeltaX = dy * 0.007;
     dragRotY += rotDeltaY;
     dragRotX = Math.max(-0.75, Math.min(0.75, dragRotX + rotDeltaX));
-    velY = rotDeltaY;
-    velX = rotDeltaX;
+    velY = lerp(velY, rotDeltaY, 0.55);
+    velX = lerp(velX, rotDeltaX, 0.55);
   });
 
   function stopDragging() {
@@ -255,21 +284,20 @@
   canvasStage.addEventListener('dblclick', () => {
     dragRotX = 0.08;
     velX = 0;
-    velY = 0.08;
+    velY = 0.09;
   });
 
   function computeScrollColorPosition() {
-    const viewportMid = window.scrollY + window.innerHeight * 0.5;
-    const centers = chapters.map((ch) => ch.offsetTop + ch.offsetHeight * 0.5);
-    if (!centers.length) return 0;
-    if (viewportMid <= centers[0]) return 0;
-    const last = centers.length - 1;
-    if (viewportMid >= centers[last]) return last;
+    const viewportMid = window.scrollY + cachedHalfHeight;
+    if (!chapterCenters.length) return 0;
+    if (viewportMid <= chapterCenters[0]) return 0;
+    const last = chapterCenters.length - 1;
+    if (viewportMid >= chapterCenters[last]) return last;
 
     for (let i = 0; i < last; i++) {
-      if (viewportMid >= centers[i] && viewportMid <= centers[i + 1]) {
-        const span = Math.max(1, centers[i + 1] - centers[i]);
-        return i + (viewportMid - centers[i]) / span;
+      if (viewportMid >= chapterCenters[i] && viewportMid <= chapterCenters[i + 1]) {
+        const span = Math.max(1, chapterCenters[i + 1] - chapterCenters[i]);
+        return i + (viewportMid - chapterCenters[i]) / span;
       }
     }
     return 0;
@@ -277,9 +305,13 @@
 
   function applyThemeAtPosition(pos) {
     const clamped = Math.max(0, Math.min(COLORWAYS.length - 1, pos));
+    if (Math.abs(clamped - lastAppliedPos) < 0.00015) return;
+    lastAppliedPos = clamped;
+
     const i0 = Math.floor(clamped);
     const i1 = Math.min(COLORWAYS.length - 1, i0 + 1);
-    const t = clamped - i0;
+    const rawT = clamped - i0;
+    const t = smoothstep01(rawT);
 
     const c0 = COLORWAYS[i0];
     const c1 = COLORWAYS[i1];
@@ -813,32 +845,45 @@
     shadowPlane.position.y = -1.42;
     scene.add(shadowPlane);
 
-    // 3D local coordinates for the 3 surface hotspots
+    // 3D local coordinates and damped screen states for the 3 surface hotspots
     const hotspotAnchors = {
       heel: new THREE.Vector3(-1.56, 0.25, 0.24),
       upper: new THREE.Vector3(0.08, 0.14, 0.48),
       sole: new THREE.Vector3(-0.22, -0.44, 0.42)
     };
+    const hotspotState = {
+      heel: { x: 0, y: 0, alpha: 1, init: false },
+      upper: { x: 0, y: 0, alpha: 1, init: false },
+      sole: { x: 0, y: 0, alpha: 1, init: false }
+    };
     const projVec = new THREE.Vector3();
     const normalVec = new THREE.Vector3();
 
+    let stageW = canvasStage.clientWidth || window.innerWidth;
+    let stageH = Math.max(1, canvasStage.clientHeight || window.innerHeight);
+    let baseCamZ = stageW < 640 ? 9.6 : stageW < 960 ? 8.4 : 7.4;
+    let smoothCamZ = baseCamZ;
+    let smoothRingPulse = 1.0;
+    let revealScale = 0.92;
+
     function handleResize() {
-      const w = canvasStage.clientWidth;
-      const h = Math.max(1, canvasStage.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      // Pull camera back slightly on narrow mobile screens so full shoe fits cleanly
-      camera.position.z = w < 640 ? 9.6 : w < 960 ? 8.4 : 7.4;
+      stageW = canvasStage.clientWidth || window.innerWidth;
+      stageH = Math.max(1, canvasStage.clientHeight || window.innerHeight);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(stageW, stageH, false);
+      camera.aspect = stageW / stageH;
+      baseCamZ = stageW < 640 ? 9.6 : stageW < 960 ? 8.4 : 7.4;
+      camera.position.z = baseCamZ;
       camera.updateProjectionMatrix();
-      particleMat.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
+      particleMat.uniforms.uPixelRatio.value = dpr;
     }
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
     handleResize();
 
     return {
-      update(timeSec, dt, totalRotY, totalRotX, totalRotZ, bobY, scrollVel) {
+      update(timeSec, dt, totalRotY, totalRotX, totalRotZ, bobY, scrollVel, dragSpeed) {
         // Update shader textures & colors
         uniforms.uTex0.value = colorTextures[currentColorState.i0];
         uniforms.uTex1.value = colorTextures[currentColorState.i1];
@@ -854,23 +899,32 @@
         particleMat.uniforms.uAccent.value.setRGB(ar, ag, ab);
         particleMat.uniforms.uTime.value = timeSec;
 
+        // Silky entrance reveal + subtle camera breathing
+        revealScale = damp(revealScale, 1.0, 4.5, dt);
+        shoeGroup.scale.setScalar(revealScale);
+
+        const targetCamZ = baseCamZ + Math.min(0.45, Math.abs(scrollVel) * 0.03 + dragSpeed * 1.4);
+        smoothCamZ = damp(smoothCamZ, targetCamZ, 5.5, dt);
+        camera.position.z = smoothCamZ;
+
         // Apply 3D rotations & levitation bob
         shoeGroup.rotation.set(totalRotX, totalRotY, totalRotZ);
         shoeGroup.position.y = bobY + 0.06;
         shoeGroup.updateMatrixWorld();
 
-        // Rotate orbital gyroscopic rings & particle cloud
-        ringsGroup.rotation.y = timeSec * 0.22 + scrollVel * 0.04;
+        // Smooth orbital gyroscopic rings & particle cloud
+        ringsGroup.rotation.y = timeSec * 0.22 + smoothScrollPos * 0.65;
         ring1.rotation.z = timeSec * 0.35;
         ring2.rotation.z = -timeSec * 0.24;
         ring3.rotation.z = timeSec * 0.52;
-        const ringPulse = 1 + Math.min(0.14, Math.abs(scrollVel) * 0.02);
-        ringsGroup.scale.setScalar(ringPulse);
+        const targetRingPulse = 1 + Math.min(0.14, Math.abs(scrollVel) * 0.018);
+        smoothRingPulse = damp(smoothRingPulse, targetRingPulse, 6.5, dt);
+        ringsGroup.scale.setScalar(smoothRingPulse);
 
         particlePoints.rotation.y = -timeSec * 0.12 + totalRotY * 0.18;
         particlePoints.rotation.x = Math.sin(timeSec * 0.3) * 0.08;
 
-        // Reactive floor shadow scales with yaw & bob
+        // Reactive floor shadow scales smoothly with yaw & bob
         const shadowScaleX = 0.58 + 0.42 * Math.abs(Math.cos(totalRotY));
         shadowPlane.scale.set(shadowScaleX, 1.0, 1.0);
         shadowPlane.rotation.z = -totalRotY;
@@ -878,22 +932,33 @@
 
         renderer.render(scene, camera);
 
-        // Project 3D hotspots onto screen
-        const cw = canvasStage.clientWidth;
-        const ch = canvasStage.clientHeight;
+        // Smoothly damped 3D hotspot screen projection
+        normalVec.set(0, 0, 1).applyQuaternion(shoeGroup.quaternion);
+        const facingFront = normalVec.z > -0.1;
+        const targetAlpha = facingFront ? 1.0 : 0.18;
+
         Object.entries(hotspotAnchors).forEach(([key, localPt]) => {
           const btn = hotspotBtns[key];
           if (!btn) return;
           projVec.copy(localPt).applyMatrix4(shoeGroup.matrixWorld).project(camera);
 
-          // Check whether front-facing or wrapped behind the shoe
-          normalVec.set(0, 0, 1).applyQuaternion(shoeGroup.quaternion);
-          const facingFront = normalVec.z > -0.1;
+          const targetX = (projVec.x * 0.5 + 0.5) * stageW - 15;
+          const targetY = (-projVec.y * 0.5 + 0.5) * stageH - 15;
+          const st = hotspotState[key];
 
-          const sx = (projVec.x * 0.5 + 0.5) * cw;
-          const sy = (-projVec.y * 0.5 + 0.5) * ch;
-          btn.style.transform = `translate3d(${(sx - 15).toFixed(1)}px, ${(sy - 15).toFixed(1)}px, 0)`;
-          btn.style.opacity = facingFront ? '1' : '0.18';
+          if (!st.init) {
+            st.x = targetX;
+            st.y = targetY;
+            st.alpha = targetAlpha;
+            st.init = true;
+          } else {
+            st.x = damp(st.x, targetX, 22, dt);
+            st.y = damp(st.y, targetY, 22, dt);
+            st.alpha = damp(st.alpha, targetAlpha, 12, dt);
+          }
+
+          btn.style.transform = `translate3d(${st.x.toFixed(1)}px, ${st.y.toFixed(1)}px, 0)`;
+          btn.style.opacity = st.alpha.toFixed(3);
           btn.style.pointerEvents = facingFront ? 'auto' : 'none';
         });
       }
@@ -907,48 +972,66 @@
   }
 
   // =========================================================================
-  // MAIN ANIMATION LOOP (3D Rotation + Scroll Choreography + Inertia)
+  // MAIN ANIMATION LOOP (Frame-Rate-Independent 3D Physics & Zero-Reflow)
   // =========================================================================
   let lastTime = performance.now();
 
   function tick(now) {
-    const dt = Math.min(0.05, (now - lastTime) * 0.001);
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
     lastTime = now;
     const timeSec = now * 0.001;
 
-    // Scroll tracking & velocity
+    // Frame-rate-independent scroll velocity & smooth scrub interpolation
     const currentScrollY = window.scrollY;
-    scrollVelocity = lerp(scrollVelocity, (currentScrollY - lastScrollY) * 0.35, 0.16);
+    const rawScrollDelta = (currentScrollY - lastScrollY) / Math.max(0.008, dt);
     lastScrollY = currentScrollY;
+    scrollVelocity = damp(scrollVelocity, rawScrollDelta * 0.012, 8.5, dt);
 
     scrollPos = computeScrollColorPosition();
-    smoothScrollPos = lerp(smoothScrollPos, scrollPos, 0.14);
+    smoothScrollPos = damp(smoothScrollPos, scrollPos, 7.2, dt);
     applyThemeAtPosition(smoothScrollPos);
+
+    // Smooth pointer parallax & cursor spotlight
+    smoothPointerX = damp(smoothPointerX, pointerNormX, 5.5, dt);
+    smoothPointerY = damp(smoothPointerY, pointerNormY, 5.5, dt);
+
+    if (Math.abs(targetSpotX - smoothSpotX) > 0.05 || Math.abs(targetSpotY - smoothSpotY) > 0.05) {
+      smoothSpotX = damp(smoothSpotX, targetSpotX, 8.0, dt);
+      smoothSpotY = damp(smoothSpotY, targetSpotY, 8.0, dt);
+      root.style.setProperty('--mx', `${smoothSpotX.toFixed(2)}%`);
+      root.style.setProperty('--my', `${smoothSpotY.toFixed(2)}%`);
+    }
 
     // 3D rotation synthesis: Auto-Orbit 360° + Scroll Turn + Pointer Drag Inertia
     if (autoSpin && !isDragging) {
-      spinAngle += dt * 0.52;
+      spinAngle += dt * 0.48;
     }
 
     if (!isDragging) {
-      dragRotY += velY;
-      dragRotX = Math.max(-0.75, Math.min(0.75, dragRotX + velX));
-      velY *= 0.94;
-      velX *= 0.92;
+      const frameScale = dt * 60;
+      dragRotY += velY * frameScale;
+      dragRotX = Math.max(-0.75, Math.min(0.75, dragRotX + velX * frameScale));
+      velY *= Math.exp(-3.4 * dt);
+      velX *= Math.exp(-4.2 * dt);
     }
 
     const scrollSpin = smoothScrollPos * Math.PI * 1.15;
-    const totalRotY = spinAngle + dragRotY + scrollSpin + pointerNormX * 0.28;
-    const totalRotX = dragRotX + Math.sin(timeSec * 0.9) * 0.07 - pointerNormY * 0.2;
-    const totalRotZ = Math.cos(timeSec * 0.7) * 0.045 + Math.max(-0.18, Math.min(0.18, scrollVelocity * 0.005));
-    const bobY = Math.sin(timeSec * 1.8) * 0.07;
+    const totalRotY = spinAngle + dragRotY + scrollSpin + smoothPointerX * 0.28;
+    const totalRotX = dragRotX + Math.sin(timeSec * 0.85) * 0.065 - smoothPointerY * 0.2;
+    const totalRotZ = Math.cos(timeSec * 0.65) * 0.04 + Math.max(-0.16, Math.min(0.16, scrollVelocity * 0.004));
+    const bobY = Math.sin(timeSec * 1.7) * 0.065;
 
-    // Update 360° telemetry readout
+    // Dirty-checked 360° degree telemetry readout
     const deg = (((totalRotY * 180) / Math.PI) % 360 + 360) % 360;
-    angleReadout.textContent = `${String(Math.round(deg)).padStart(3, '0')}°`;
+    const degText = `${String(Math.round(deg)).padStart(3, '0')}°`;
+    if (degText !== lastDegText) {
+      lastDegText = degText;
+      angleReadout.textContent = degText;
+    }
 
     if (threeEngine) {
-      threeEngine.update(timeSec, dt, totalRotY, totalRotX, totalRotZ, bobY, scrollVelocity);
+      const dragSpeed = Math.abs(velY) + Math.abs(velX);
+      threeEngine.update(timeSec, dt, totalRotY, totalRotX, totalRotZ, bobY, scrollVelocity, dragSpeed);
     } else if (fallbackStack) {
       const degY = (totalRotY * 180) / Math.PI;
       const degX = (totalRotX * 180) / Math.PI;
@@ -959,8 +1042,43 @@
   }
 
   // =========================================================================
-  // UI INTERACTIONS
+  // SILKY CUSTOM SMOOTH SCROLLER & UI INTERACTIONS
   // =========================================================================
+  let scrollAnimId = null;
+
+  function cancelSmoothScroll() {
+    if (scrollAnimId !== null) {
+      cancelAnimationFrame(scrollAnimId);
+      scrollAnimId = null;
+    }
+  }
+  window.addEventListener('wheel', cancelSmoothScroll, { passive: true });
+  window.addEventListener('touchstart', cancelSmoothScroll, { passive: true });
+
+  function smoothScrollToY(targetY, duration = 950) {
+    cancelSmoothScroll();
+    const startY = window.scrollY;
+    const dist = targetY - startY;
+    if (Math.abs(dist) < 2) return;
+    const startTime = performance.now();
+
+    function easeInOutCubic(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      window.scrollTo(0, startY + dist * easeInOutCubic(t));
+      if (t < 1) {
+        scrollAnimId = requestAnimationFrame(step);
+      } else {
+        scrollAnimId = null;
+      }
+    }
+    scrollAnimId = requestAnimationFrame(step);
+  }
+
   spinToggle.addEventListener('click', () => {
     autoSpin = !autoSpin;
     spinToggle.classList.toggle('active', autoSpin);
@@ -974,8 +1092,22 @@
   });
 
   function jumpToChapter(idx) {
-    chapters[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const ch = chapters[idx];
+    if (!ch) return;
+    const targetY = Math.max(0, ch.offsetTop + ch.offsetHeight * 0.5 - cachedHalfHeight);
+    smoothScrollToY(targetY, 950);
   }
+
+  document.getElementById('dock-reserve-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    const sec = document.getElementById('reserve');
+    if (sec) smoothScrollToY(sec.offsetTop - 40, 1000);
+  });
+
+  document.getElementById('brand-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    smoothScrollToY(0, 900);
+  });
 
   dockSwatches.forEach((btn) => {
     btn.addEventListener('click', () => jumpToChapter(Number(btn.dataset.index)));
